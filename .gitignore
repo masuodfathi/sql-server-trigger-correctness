@@ -1,0 +1,27 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secrets
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary SQL queries
+new.sql
+
+# Database files and backups
+*.mdf
+*.ldf
+*.bak
+*.trn
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
