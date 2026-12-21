@@ -15,5 +15,7 @@ GO
 
 :r 19_regression_update_delete.sql
 
+:r 21_batch_equivalence.sql
+
 PRINT 'All regression tests passed.';
 GO
