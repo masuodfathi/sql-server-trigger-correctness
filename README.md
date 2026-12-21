@@ -397,6 +397,44 @@ The runner supports non-interactive execution and can be integrated into a futur
 | Customer reassignment | Fail | Fail | Pass |
 | Concurrent writes | Not tested | Not tested | Pass in tested scenario |
 
+## Batch vs. Individual INSERT Equivalence
+
+To verify that trigger correctness is independent of how
+purchases are inserted, the same dataset was processed
+using two different approaches:
+
+- A single multi-row INSERT statement.
+- Six individual INSERT statements.
+
+The dataset includes multiple customers and repeated
+purchases with identical point values.
+
+### Observed Results
+
+| Customer | Expected | Batch | Individual | Result |
+|---|---:|---:|---:|---|
+| Alice | 400 | 400 | 400 | PASS |
+| Bob | 450 | 450 | 450 | PASS |
+| Charlie | 250 | 250 | 250 | PASS |
+| Total | 1,100 | 1,100 | 1,100 | PASS |
+
+Both approaches produced identical per-customer balances.
+
+Each result was independently validated against the
+expected points calculated from the input dataset.
+
+### Negative Testing
+
+A one-point discrepancy was intentionally introduced
+to verify that the automated assertion detects mismatches.
+
+SQL Server correctly raised error 50025.
+
+The equivalence test is now included in the automated
+regression suite.
+
+[View the SQL test](21_batch_equivalence.sql)
+
 ## Repository Structure
 
 ```text
@@ -425,11 +463,12 @@ sql-server-trigger-correctness/
 ├── 18_regression_insert.sql
 ├── 19_regression_update_delete.sql
 └── 20_run_regression_suite.sql
+├── 21_batch_equivalence.sql
 ```
 
 Scripts `00` through `15` support the individual engineering experiments.
 
-Scripts `16` through `20` implement business invariant assertions and automated regression testing.
+Scripts `16` through `2۱` implement business invariant assertions and automated regression testing.
 
 The Bash runner coordinates database initialization and automated test execution inside the Docker environment.
 
